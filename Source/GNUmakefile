@@ -31,6 +31,7 @@ endif
 LIBRARIES_DEPEND_UPON += $(shell pkg-config --libs lcms2)
 LIBRARIES_DEPEND_UPON += $(shell pkg-config --libs libpng)
 LIBRARIES_DEPEND_UPON += -ljpeg -ltiff
+LIBRARIES_DEPEND_UPON += -lgnustep-corebase -lgnustep-base -lobjc
 
 libopal_HAS_RESOURCE_BUNDLE = yes
 libopal_RESOURCE_FILES = ../Resources/coated_FOGRA39L_argl.icc

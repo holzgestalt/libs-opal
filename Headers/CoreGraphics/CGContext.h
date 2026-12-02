@@ -483,6 +483,15 @@ void CGContextDrawRadialGradient(
   CGGradientDrawingOptions options
 );
 
+/* Paint one turn from angle (in radians from the positive x-axis).
+   A NULL gradient leaves the context unchanged. */
+void CGContextDrawConicGradient(
+  CGContextRef ctx,
+  CGGradientRef gradient,
+  CGPoint center,
+  CGFloat angle
+);
+
 void CGContextDrawShading(
   CGContextRef ctx,
   CGShadingRef shading

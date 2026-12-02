@@ -11,6 +11,7 @@
 #include <CoreGraphics/CGContext.h>
 #include <CoreGraphics/CGBitmapContext.h>
 #include <CoreGraphics/CGImage.h>
+#include <math.h>
 #include <stdlib.h>
 
 int main(void)
@@ -61,6 +62,31 @@ int main(void)
        "the start of a red-to-blue gradient is red");
   PASS(p2[9 * 4] < 60 && p2[9 * 4 + 2] > 200,
        "the end of a red-to-blue gradient is blue");
+
+#ifdef OPAL_CGContext_h
+  enum { side = 32, rowBytes = side * 4 };
+  CGContextRef conic = CGBitmapContextCreate(NULL, side, side, 8, rowBytes,
+    dev, kCGImageAlphaPremultipliedLast);
+  CGContextDrawConicGradient(conic, NULL, CGPointMake(16, 16), 0);
+  const unsigned char *pixels = CGBitmapContextGetData(conic);
+  PASS(pixels[3] == 0, "a NULL conic gradient leaves the bitmap untouched");
+
+  CGContextClipToRect(conic, CGRectMake(4, 4, 24, 24));
+  CGContextTranslateCTM(conic, 16, 16);
+  CGContextSetAlpha(conic, 0.5);
+  CGContextDrawConicGradient(conic, g, CGPointMake(0, 0), M_PI / 2);
+  pixels = CGBitmapContextGetData(conic);
+
+  const unsigned char *left = pixels + 16 * rowBytes + 6 * 4;
+  const unsigned char *bottom = pixels + 25 * rowBytes + 16 * 4;
+  const unsigned char *right = pixels + 16 * rowBytes + 25 * 4;
+  PASS(left[0] > 25 && left[0] < 40 && bottom[0] > 55 && bottom[0] < 75
+       && right[0] > 88 && right[0] < 105,
+       "a rotated conic gradient interpolates around the translated center");
+  PASS(right[3] >= 126 && right[3] <= 129 && pixels[16 * rowBytes + 3] == 0,
+       "conic drawing honors the context alpha and clip");
+  CGContextRelease(conic);
+#endif
 
   CGGradientRelease(g);
   CGGradientRelease(g2);

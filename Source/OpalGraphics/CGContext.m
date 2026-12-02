@@ -1858,7 +1858,10 @@ void CGContextDrawPDFPage(CGContextRef ctx, CGPDFPageRef page)
 static void opal_AddStops(cairo_pattern_t *pat, CGGradientRef grad)
 {
   // FIXME: support other colorspaces by converting to deviceRGB
-  if (![CGColorSpaceCreateDeviceRGB() isEqual: OPGradientGetColorSpace(grad)])
+  CGColorSpaceRef rgb = CGColorSpaceCreateDeviceRGB();
+  BOOL isRGB = [rgb isEqual: OPGradientGetColorSpace(grad)];
+  CGColorSpaceRelease(rgb);
+  if (!isRGB)
   {
     NSLog(@"%s: Only DeviceRGB supported for gradients", __PRETTY_FUNCTION__);
     return;
@@ -1871,7 +1874,7 @@ static void opal_AddStops(cairo_pattern_t *pat, CGGradientRef grad)
   const CGFloat *components = OPGradientGetComponents(grad);
   const CGFloat *locations = OPGradientGetLocations(grad);
   
-  for (int i=0; i<numcomps; i++)
+  for (size_t i=0; i<numcomps; i++)
   {
     cairo_pattern_add_color_stop_rgba(pat, locations[i], components[i*cs_numcomps], components[i*cs_numcomps + 1],
       components[i*cs_numcomps + 2], components[i*cs_numcomps + 3]);
@@ -1924,6 +1927,103 @@ void CGContextDrawRadialGradient(
 
   cairo_pattern_destroy(pat);
   OPRESTORELOGGING()
+}
+
+void CGContextDrawConicGradient(
+  CGContextRef ctx,
+  CGGradientRef gradient,
+  CGPoint center,
+  CGFloat angle)
+{
+  if (!gradient || !isfinite(center.x) || !isfinite(center.y) || !isfinite(angle))
+    return;
+
+  double x1, y1, x2, y2;
+  cairo_clip_extents(ctx->ct, &x1, &y1, &x2, &y2);
+  if (x1 >= x2 || y1 >= y2)
+    return;
+
+  const double turn = 2 * M_PI;
+  const int sectorsPerTurn = 64;
+  const double startAngle = fmod(angle, turn);
+  /* The mesh uses straight chords. Extend its radius so that even the
+     midpoint of the widest chord lies beyond every corner of the clip. */
+  const double radius = hypot(fmax(fabs(x1 - center.x), fabs(x2 - center.x)),
+    fmax(fabs(y1 - center.y), fabs(y2 - center.y))) / cos(M_PI / sectorsPerTurn);
+  if (!isfinite(radius))
+    return;
+
+  /* Let Cairo sort and clamp the stops as it does for the other gradients. */
+  cairo_pattern_t *stops = cairo_pattern_create_linear(0, 0, 1, 0);
+  opal_AddStops(stops, gradient);
+  int count;
+  if (cairo_pattern_get_color_stop_count(stops, &count) != CAIRO_STATUS_SUCCESS || count == 0)
+    {
+      cairo_pattern_destroy(stops);
+      return;
+    }
+
+  cairo_pattern_t *mesh = cairo_pattern_create_mesh();
+  double start = 0;
+  double stop, firstColor[4], lastColor[4];
+  cairo_pattern_get_color_stop_rgba(stops, 0, &stop,
+    &firstColor[0], &firstColor[1], &firstColor[2], &firstColor[3]);
+
+  for (int index = 0; ; index++)
+    {
+      double end = 1;
+      if (index < count)
+        cairo_pattern_get_color_stop_rgba(stops, index, &end,
+          &lastColor[0], &lastColor[1], &lastColor[2], &lastColor[3]);
+
+      /* Split at each stop to preserve hard transitions between duplicate
+         stops. Keep sectors narrow so chord interpolation follows the angle. */
+      const int sectors = ceil((end - start) * sectorsPerTurn);
+      for (int sector = 0; sector < sectors; sector++)
+        {
+          const double t0 = (double)sector / sectors;
+          const double t1 = (double)(sector + 1) / sectors;
+          const double position0 = start + (end - start) * t0;
+          const double position1 = start + (end - start) * t1;
+          const double a0 = startAngle + position0 * turn;
+          const double a1 = position1 == 1 ? startAngle : startAngle + position1 * turn;
+          double color0[4], color1[4];
+          for (int channel = 0; channel < 4; channel++)
+            {
+              const double delta = lastColor[channel] - firstColor[channel];
+              color0[channel] = firstColor[channel] + delta * t0;
+              color1[channel] = firstColor[channel] + delta * t1;
+            }
+
+          cairo_mesh_pattern_begin_patch(mesh);
+          cairo_mesh_pattern_move_to(mesh, center.x, center.y);
+          cairo_mesh_pattern_line_to(mesh, center.x + radius * cos(a0), center.y + radius * sin(a0));
+          cairo_mesh_pattern_line_to(mesh, center.x + radius * cos(a1), center.y + radius * sin(a1));
+          cairo_mesh_pattern_line_to(mesh, center.x, center.y);
+          cairo_mesh_pattern_set_corner_color_rgba(mesh, 0, color0[0], color0[1], color0[2], color0[3]);
+          cairo_mesh_pattern_set_corner_color_rgba(mesh, 1, color0[0], color0[1], color0[2], color0[3]);
+          cairo_mesh_pattern_set_corner_color_rgba(mesh, 2, color1[0], color1[1], color1[2], color1[3]);
+          cairo_mesh_pattern_set_corner_color_rgba(mesh, 3, color1[0], color1[1], color1[2], color1[3]);
+          cairo_mesh_pattern_end_patch(mesh);
+        }
+
+      if (index == count)
+        break;
+      start = end;
+      memcpy(firstColor, lastColor, sizeof(firstColor));
+    }
+
+  if (cairo_pattern_status(mesh) == CAIRO_STATUS_SUCCESS)
+    {
+      cairo_save(ctx->ct);
+      opal_mask_begin(ctx);
+      cairo_set_source(ctx->ct, mesh);
+      cairo_paint_with_alpha(ctx->ct, ctx->add->alpha);
+      opal_mask_end(ctx);
+      cairo_restore(ctx->ct);
+    }
+  cairo_pattern_destroy(mesh);
+  cairo_pattern_destroy(stops);
 }
 
 /* Sample the shading's function along the axis and add one Cairo colour stop
