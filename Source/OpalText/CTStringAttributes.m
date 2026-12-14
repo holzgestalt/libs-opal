@@ -30,6 +30,7 @@ const CFStringRef kCTFontAttributeName = @"kCTFontAttributeName";
 const CFStringRef kCTForegroundColorFromContextAttributeName = @"kCTForegroundColorFromContextAttributeName";
 const CFStringRef kCTKernAttributeName = @"kCTKernAttributeName";
 const CFStringRef kCTLigatureAttributeName = @"kCTLigatureAttributeName";
+const CFStringRef kCTLanguageAttributeName = (CFStringRef)@"NSLanguage";
 const CFStringRef kCTForegroundColorAttributeName = @"kCTForegroundColorAttributeName";
 const CFStringRef kCTParagraphStyleAttributeName = @"kCTParagraphStyleAttributeName";
 const CFStringRef kCTStrokeWidthAttributeName = @"kCTStrokeWidthAttributeName";

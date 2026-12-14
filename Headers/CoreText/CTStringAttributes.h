@@ -37,6 +37,7 @@ extern const CFStringRef kCTFontAttributeName;
 extern const CFStringRef kCTForegroundColorFromContextAttributeName;
 extern const CFStringRef kCTKernAttributeName;
 extern const CFStringRef kCTLigatureAttributeName;
+extern const CFStringRef kCTLanguageAttributeName;
 extern const CFStringRef kCTForegroundColorAttributeName;
 extern const CFStringRef kCTParagraphStyleAttributeName;
 extern const CFStringRef kCTStrokeWidthAttributeName;
