@@ -288,8 +288,18 @@ static inline cmsCIExyY CIEXYZToCIExyY(const CGFloat point[3])
 - (CGColorSpaceRef) initWithICCProfile: (CFDataRef)profileData
 {
   self = [super init];
+  if (self == nil)
+    return nil;
+
+  NSUInteger length = [profileData length];
+  if (length >= 128 && length <= UINT32_MAX)
+    self->profile = cmsOpenProfileFromMem([profileData bytes], (cmsUInt32Number)length);
+  if (self->profile == NULL)
+    {
+      [self release];
+      return nil;
+    }
   self->data = [profileData retain];
-	self->profile = cmsOpenProfileFromMem((const void*)[profileData bytes], [profileData length]);
   return self;
 }
 
