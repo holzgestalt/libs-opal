@@ -87,6 +87,16 @@ struct _NSRange
   NSUInteger length;
 };
 
+#if defined(__has_include) && __has_include(<CoreFoundation/CFCGTypes.h>)
+/* GNUstep Base's geometry, which Foundation's NSRect is: C and C++ code
+ * must see the same structures as Objective-C, or a C++ function that takes
+ * a CGRect gets another name in C++ than in Objective-C++.
+ */
+#include <CoreFoundation/CFCGTypes.h>
+typedef struct CGPoint NSPoint;
+typedef struct CGSize NSSize;
+typedef struct CGRect NSRect;
+#else
 typedef struct _NSPoint NSPoint;
 struct _NSPoint
 {
@@ -107,6 +117,7 @@ struct _NSRect
   NSPoint origin;
   NSSize size;
 };
+#endif
 
 typedef uint16_t unichar;
 typedef NSUInteger NSStringEncoding;
