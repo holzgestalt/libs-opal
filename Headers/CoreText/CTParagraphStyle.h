@@ -47,7 +47,13 @@ enum {
   kCTRightTextAlignment = 1,
   kCTCenterTextAlignment = 2,
   kCTJustifiedTextAlignment = 3,
-  kCTNaturalTextAlignment = 4
+  kCTNaturalTextAlignment = 4,
+  /* The names macOS 10.8 gave them. */
+  kCTTextAlignmentLeft = kCTLeftTextAlignment,
+  kCTTextAlignmentRight = kCTRightTextAlignment,
+  kCTTextAlignmentCenter = kCTCenterTextAlignment,
+  kCTTextAlignmentJustified = kCTJustifiedTextAlignment,
+  kCTTextAlignmentNatural = kCTNaturalTextAlignment
 };
 typedef int CTTextAlignment;
 
