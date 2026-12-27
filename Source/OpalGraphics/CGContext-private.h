@@ -64,6 +64,7 @@ struct ct_additions
   CGSize device_size;
 }
 - (id) initWithSurface: (cairo_surface_t *)target size: (CGSize)size;
+- (id) initWithCairo: (cairo_t *)cr size: (CGSize)size;
 - (void) setSize: (CGSize) size;
 @end
 

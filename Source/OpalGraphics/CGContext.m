@@ -63,13 +63,29 @@ static void paint_with_shadow(CGContextRef ctx, cairo_pattern_t *pattern,
 
 - (id) initWithSurface: (cairo_surface_t *)target size: (CGSize)size
 {
+  cairo_t *cr = cairo_create(target);
+
+  self = [self initWithCairo: cr size: size];
+  cairo_destroy(cr);
+  if (!self) return NULL;
+
+  /* Perform the flip transformation. Note that this is 'hidden' in 
+     CGContextGetCTM() */
+  cairo_scale(self->ct, 1, -1);
+  cairo_translate(self->ct, 0, -size.height);
+
+  return self;
+}
+
+- (id) initWithCairo: (cairo_t *)cr size: (CGSize)size
+{
   self = [super init];
   cairo_status_t cret;
 
   if (!self) return NULL;
 
   self->add = NULL;
-  self->ct = cairo_create(target);
+  self->ct = cairo_reference(cr);
   cret = cairo_status(self->ct);
   if (cret) {
     NSLog(@"cairo_create status: %s",
@@ -94,11 +110,6 @@ static void paint_with_shadow(CGContextRef ctx, cairo_pattern_t *pattern,
 
   /* Cairo defaults to line width 2.0 (see http://cairographics.org/FAQ) */
   cairo_set_line_width(self->ct, 1);
-
-  /* Perform the flip transformation. Note that this is 'hidden' in 
-     CGContextGetCTM() */
-  cairo_scale(self->ct, 1, -1);
-  cairo_translate(self->ct, 0, -size.height);
 
   self->txtmatrix = CGAffineTransformIdentity;
   self->scale_factor = 1;
@@ -164,6 +175,17 @@ static void paint_with_shadow(CGContextRef ctx, cairo_pattern_t *pattern,
 CGContextRef opal_new_CGContext(cairo_surface_t *target, CGSize device_size)
 {
   CGContext *ctx = [[CGContext alloc] initWithSurface: target size: device_size];
+  return ctx;
+}
+
+CGContextRef OPContextCreateWithCairo(void *cairoContext, CGSize size)
+{
+  OPLOGCALL("cairo /*%p*/, CGSizeMake(%g,%g)", cairoContext, size.width, size.height);
+  CGContextRef ctx = NULL;
+
+  if (cairoContext != NULL)
+    ctx = [[CGContext alloc] initWithCairo: (cairo_t *)cairoContext size: size];
+  OPRESTORELOGGING()
   return ctx;
 }
 

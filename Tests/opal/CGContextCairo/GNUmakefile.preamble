@@ -1,0 +1,2 @@
+ADDITIONAL_OBJCFLAGS += $(shell pkg-config --cflags cairo)
+ADDITIONAL_TOOL_LIBS += $(shell pkg-config --libs cairo)

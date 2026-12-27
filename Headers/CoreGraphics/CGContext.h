@@ -622,6 +622,17 @@ void OPContextSetScaleFactor(CGContextRef ctx, CGFloat scale);
 
 void OPContextSetSize(CGContextRef ctx, CGSize size);
 
+/**
+ * Returns a context that draws with the cairo_t cairoContext, a
+ * <code>cairo_t *</code>, which it retains.  Its matrix and clip are the
+ * context's starting CTM and clip, and size is the size of the device,
+ * whose height flips cairo's coordinates into Quartz's: CGContextGetCTM()
+ * leaves out a cairo matrix of scale (1, -1) and translation
+ * (0, -size.height), as for every Opal context.  A backend gives this to
+ * draw with Quartz where it draws with cairo.
+ */
+CGContextRef OPContextCreateWithCairo(void *cairoContext, CGSize size);
+
 void OPContextResetClip(CGContextRef ctx);
 
 void OPContextSetIdentityCTM(CGContextRef ctx);
