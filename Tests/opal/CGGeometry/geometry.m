@@ -45,6 +45,14 @@ int main(void)
        "intersection returns the overlapping rect");
   PASS(CGRectIsNull(CGRectIntersection(a, disjoint)),
        "intersection of disjoint rects is the null rect");
+  PASS(req(CGRectIntersection(a, CGRectMake(2, 3, 20, 0)), 2, 3, 8, 0),
+       "intersection with an empty rect inside is that empty rect, clipped");
+  PASS(req(CGRectIntersection(CGRectMake(2, 3, 0, 0), a), 2, 3, 0, 0),
+       "and that holds with the empty rect first");
+  PASS(CGRectIsNull(CGRectIntersection(a, CGRectMake(2, 30, 5, 0))),
+       "an empty rect outside gives the null rect");
+  PASS(CGRectIsNull(CGRectIntersection(a, CGRectNull)),
+       "intersection with the null rect is the null rect");
   PASS(req(CGRectUnion(a, b), 0, 0, 15, 15),
        "union returns the enclosing rect");
   PASS(req(CGRectUnion(a, CGRectNull), 0, 0, 10, 10),

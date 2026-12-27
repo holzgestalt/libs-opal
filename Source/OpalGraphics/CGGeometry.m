@@ -76,38 +76,29 @@ CGRect CGRectIntegral(CGRect rect)
 
 CGRect CGRectIntersection(CGRect r1, CGRect r2)
 {
-  CGRect rect;
+  CGFloat minX, minY, maxX, maxY;
 
-  /* If both of them are empty we can return r2 as an empty rect,
-     so this covers all cases: */
-  if (CGRectIsEmpty(r1))
-    return r2;
-  else if (CGRectIsEmpty(r2))
-    return r1;
+  /* As on macOS, an empty rect that lies inside the other is its own
+     intersection, and only a null rect or rects that don't meet give a
+     null rect.  Rects with area that only touch don't meet. */
+  if (CGRectIsNull(r1) || CGRectIsNull(r2))
+    return CGRectNull;
 
   r1 = CGRectStandardize(r1);
   r2 = CGRectStandardize(r2);
 
-  if (r1.origin.x + r1.size.width <= r2.origin.x ||
-      r2.origin.x + r2.size.width <= r1.origin.x ||
-      r1.origin.y + r1.size.height <= r2.origin.y ||
-      r2.origin.y + r2.size.height <= r1.origin.y) 
+  minX = MAX(r1.origin.x, r2.origin.x);
+  minY = MAX(r1.origin.y, r2.origin.y);
+  maxX = MIN(r1.origin.x + r1.size.width, r2.origin.x + r2.size.width);
+  maxY = MIN(r1.origin.y + r1.size.height, r2.origin.y + r2.size.height);
+
+  if (maxX < minX || maxY < minY)
+    return CGRectNull;
+  if ((maxX == minX && r1.size.width > 0 && r2.size.width > 0)
+      || (maxY == minY && r1.size.height > 0 && r2.size.height > 0))
     return CGRectNull;
 
-  rect.origin.x = (r1.origin.x > r2.origin.x ? r1.origin.x : r2.origin.x);
-  rect.origin.y = (r1.origin.y > r2.origin.y ? r1.origin.y : r2.origin.y);
-
-  if (r1.origin.x + r1.size.width < r2.origin.x + r2.size.width)
-    rect.size.width = r1.origin.x + r1.size.width - rect.origin.x;
-  else
-    rect.size.width = r2.origin.x + r2.size.width - rect.origin.x;
-
-  if (r1.origin.y + r1.size.height < r2.origin.y + r2.size.height)
-    rect.size.height = r1.origin.y + r1.size.height - rect.origin.y;
-  else
-    rect.size.height = r2.origin.y + r2.size.height - rect.origin.y;
-
-  return rect;
+  return CGRectMake(minX, minY, maxX - minX, maxY - minY);
 }
 
 void CGRectDivide(CGRect rect, CGRect *slice, CGRect *remainder,
