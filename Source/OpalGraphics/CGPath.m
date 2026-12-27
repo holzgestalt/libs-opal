@@ -1072,3 +1072,25 @@ CGPathRef CGPathCreateWithRect(CGRect rect,
 
   return path;
 }
+
+CGPathRef CGPathCreateWithRoundedRect(CGRect rect,
+                                      CGFloat cornerWidth,
+                                      CGFloat cornerHeight,
+                                      const CGAffineTransform *m)
+{
+  CGMutablePathRef path;
+
+  /* As on macOS: the corners must fit into the rectangle. */
+  if (cornerWidth < 0 || cornerHeight < 0
+      || 2 * cornerWidth > CGRectGetWidth(rect)
+      || 2 * cornerHeight > CGRectGetHeight(rect))
+    {
+      NSLog(@"CGPathCreateWithRoundedRect: corners %g x %g don't fit into "
+            @"%g x %g", (double)cornerWidth, (double)cornerHeight,
+            (double)CGRectGetWidth(rect), (double)CGRectGetHeight(rect));
+      return NULL;
+    }
+  path = CGPathCreateMutable();
+  CGPathAddRoundedRect(path, m, rect, cornerWidth, cornerHeight);
+  return path;
+}

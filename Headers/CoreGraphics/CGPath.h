@@ -199,6 +199,10 @@ void CGPathAddRoundedRect(CGMutablePathRef  path,
 CGPathRef CGPathCreateWithRect(CGRect rect,
   const CGAffineTransform *transform);
 
+CGPathRef CGPathCreateWithRoundedRect(CGRect rect,
+  CGFloat cornerWidth, CGFloat cornerHeight,
+  const CGAffineTransform *transform);
+
 #ifdef __cplusplus
 }
 #endif
