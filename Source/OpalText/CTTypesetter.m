@@ -27,6 +27,57 @@
 #import "CTLine-private.h"
 // FIXME: use advanced layout engines if available
 #import "OPSimpleLayoutEngine.h"
+#import "CTRun-private.h"
+
+#include <CoreText/CTParagraphStyle.h>
+#include <CoreText/CTStringAttributes.h>
+#include <CoreText/CTTextTab.h>
+#include <math.h>
+
+/* Where a tab at x ends: at the first tab stop after x of the paragraph
+   style, or past the last one at the next multiple of its default tab
+   interval, or of 28 points where it has none.  Every tab is set as a left
+   tab. */
+static CGFloat
+OPNextTabStop(NSDictionary *attributes, CGFloat x)
+{
+  CTParagraphStyleRef style =
+    [attributes objectForKey: (id)kCTParagraphStyleAttributeName];
+  NSArray *stops = nil;
+  CGFloat interval = 0;
+  CGFloat next = 0;
+  BOOL found = NO;
+  NSUInteger i, count;
+
+  CTParagraphStyleGetValueForSpecifier(style,
+    kCTParagraphStyleSpecifierTabStops, sizeof(stops), &stops);
+  CTParagraphStyleGetValueForSpecifier(style,
+    kCTParagraphStyleSpecifierDefaultTabInterval, sizeof(interval),
+    &interval);
+
+  count = [stops count];
+  for (i = 0; i < count; i++)
+  {
+    CGFloat location =
+      CTTextTabGetLocation((CTTextTabRef)[stops objectAtIndex: i]);
+
+    if (location > x && (!found || location < next))
+    {
+      next = location;
+      found = YES;
+    }
+  }
+  if (found)
+  {
+    return next;
+  }
+
+  if (interval <= 0)
+  {
+    interval = 28;
+  }
+  return (floor(x / interval) + 1) * interval;
+}
 
 /* Constants */
 
@@ -117,9 +168,34 @@ const CFStringRef kCTTypesetterOptionForcedEmbeddingLevel = @"kCTTypesetterOptio
 		withAttributes: attributes];
     if (run != NULL)
     {
+      [(CTRun *)run setStringLocation: location];
       [runs addObject: (id)run];
     }
     location = end;
+  }
+
+  /* A tab reaches to the next tab stop from where it starts. */
+  {
+    NSString *string = [_as string];
+    NSUInteger r, count = [runs count];
+    CGFloat x = 0;
+
+    for (r = 0; r < count; r++)
+    {
+      CTRun *run = [runs objectAtIndex: r];
+      CFIndex start = [run stringRange].location;
+      CFIndex i, glyphs = [run glyphCount];
+
+      for (i = 0; i < glyphs; i++)
+      {
+        if ([string characterAtIndex: start + i] == '\t')
+        {
+          [run setAdvanceWidth: OPNextTabStop([run attributes], x) - x
+                       atIndex: i];
+        }
+        x += [run advances][i].width;
+      }
+    }
   }
 
   return [[CTLine alloc] initWithRuns: runs];

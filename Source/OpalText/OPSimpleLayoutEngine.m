@@ -68,17 +68,41 @@
   {
     [chars getCharacters: characters range: NSMakeRange(0, length)];
 
-    if (CTFontGetGlyphsForCharacters(font, characters, glyphs, length))
-    {
-      NSMutableDictionary *used = (attribs == nil)
-	? [NSMutableDictionary dictionary]
-	: [[attribs mutableCopy] autorelease];
+    NSMutableDictionary *used = (attribs == nil)
+      ? [NSMutableDictionary dictionary]
+      : [[attribs mutableCopy] autorelease];
+    unichar space = ' ';
+    CGGlyph spaceGlyph = 0;
+    NSUInteger i;
 
-      CTFontGetAdvancesForGlyphs(font,
-				 kCTFontDefaultOrientation,
-				 glyphs,
-				 advances,
-				 length);
+    /* A character the font has no glyph for gets glyph 0, as on macOS,
+       and a control character the space glyph, as it draws nothing.  A
+       tab keeps the width of a space, which the typesetter changes to
+       reach the next tab stop; the other control characters have none. */
+    CTFontGetGlyphsForCharacters(font, characters, glyphs, length);
+    CTFontGetGlyphsForCharacters(font, &space, &spaceGlyph, 1);
+    for (i = 0; i < length; i++)
+    {
+      if (characters[i] < 0x20 || characters[i] == 0x7F)
+      {
+        glyphs[i] = spaceGlyph;
+      }
+    }
+    CTFontGetAdvancesForGlyphs(font,
+                               kCTFontDefaultOrientation,
+                               glyphs,
+                               advances,
+                               length);
+    for (i = 0; i < length; i++)
+    {
+      if ((characters[i] < 0x20 && characters[i] != '\t')
+          || characters[i] == 0x7F)
+      {
+        advances[i] = CGSizeZero;
+      }
+    }
+
+    {
 
       /* The run keeps the font it was laid out with, which is the one the
 	 caller asked for or the fallback chosen above. */

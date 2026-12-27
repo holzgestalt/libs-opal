@@ -70,6 +70,17 @@
 - (void)placeAtX: (CGFloat)x;
 
 /**
+ * Moves the run to the characters from location on of the string it was
+ * laid out from: one character for each glyph.
+ */
+- (void)setStringLocation: (CFIndex)location;
+
+/**
+ * Changes the advance of the glyph at index, as a tab's to reach a tab stop.
+ */
+- (void)setAdvanceWidth: (CGFloat)width atIndex: (CFIndex)index;
+
+/**
  * A run holding count glyphs of this one, starting at index.
  */
 - (CTRun *)runWithGlyphsFrom: (CFIndex)index count: (CFIndex)count;

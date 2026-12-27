@@ -46,7 +46,9 @@
     _glyphs = malloc(sizeof(CGGlyph) * count);
     _advances = malloc(sizeof(CGSize) * count);
     _positions = malloc(sizeof(CGPoint) * count);
-    if (_glyphs == NULL || _advances == NULL || _positions == NULL)
+    _stringIndices = malloc(sizeof(CFIndex) * count);
+    if (_glyphs == NULL || _advances == NULL || _positions == NULL
+        || _stringIndices == NULL)
     {
       [self release];
       return nil;
@@ -62,6 +64,7 @@
     }
 
     _attributes = [attributes retain];
+    [self setStringLocation: stringRange.location];
     _stringRange = stringRange;
     _status = 0;
     _matrix = CGAffineTransformIdentity;
@@ -74,6 +77,7 @@
   free(_glyphs);
   free(_advances);
   free(_positions);
+  free(_stringIndices);
   [_attributes release];
   [super dealloc];
 }
@@ -156,6 +160,27 @@
 - (CGAffineTransform)matrix
 {
   return _matrix;
+}
+
+- (void)setStringLocation: (CFIndex)location
+{
+  size_t i;
+
+  _stringRange.location = location;
+  for (i = 0; i < _count; i++)
+  {
+    _stringIndices[i] = location + i;
+  }
+}
+
+- (void)setAdvanceWidth: (CGFloat)width atIndex: (CFIndex)index
+{
+  if (index < 0 || (size_t)index >= _count)
+  {
+    return;
+  }
+  _advances[index].width = width;
+  [self placeAtX: _count ? _positions[0].x : 0];
 }
 
 - (void)placeAtX: (CGFloat)x
