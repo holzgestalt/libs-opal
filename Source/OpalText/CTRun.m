@@ -240,11 +240,37 @@
     CGContextSetFontSize(ctx, CTFontGetSize(font));
   }
 
-  /* Each glyph keeps the position it was laid out at, so a range starting
-     part way through the run draws from that glyph's position and not from
-     the start of the run. */
-  CGContextShowGlyphsAtPositions(ctx, _glyphs + range.location,
-                                 _positions + range.location, range.length);
+  /* As on macOS, the glyphs are filled with the run's foreground color,
+     with the context's fill color where the run asks for it, and else with
+     black. */
+  {
+    id fromContext =
+      [_attributes objectForKey: (id)kCTForegroundColorFromContextAttributeName];
+    CGColorRef color =
+      (CGColorRef)[_attributes objectForKey: (id)kCTForegroundColorAttributeName];
+    BOOL useContext = [fromContext respondsToSelector: @selector(boolValue)]
+      && [fromContext boolValue];
+
+    CGContextSaveGState(ctx);
+    if (!useContext)
+    {
+      if (color != NULL)
+      {
+        CGContextSetFillColorWithColor(ctx, color);
+      }
+      else
+      {
+        CGContextSetRGBFillColor(ctx, 0, 0, 0, 1);
+      }
+    }
+
+    /* Each glyph keeps the position it was laid out at, so a range starting
+       part way through the run draws from that glyph's position and not from
+       the start of the run. */
+    CGContextShowGlyphsAtPositions(ctx, _glyphs + range.location,
+                                   _positions + range.location, range.length);
+    CGContextRestoreGState(ctx);
+  }
 }
 
 @end
