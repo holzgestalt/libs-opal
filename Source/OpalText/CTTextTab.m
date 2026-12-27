@@ -60,7 +60,16 @@ const CFStringRef kCTTabColumnTerminatorsAttributeName = @"kCTTabColumnTerminato
     return nil;
   }
 
+  _alignment = alignment;
+  _location = location;
+  _options = [options copy];
   return self;
+}
+
+- (void)dealloc
+{
+  [_options release];
+  [super dealloc];
 }
 - (CTTextAlignment)alignment
 {
