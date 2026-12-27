@@ -289,7 +289,83 @@ OPGlyphsFitting(const CGFloat *widths, CFIndex count, double room, BOOL fromEnd)
 
 - (CFRange)stringRange
 {
-  return CFRangeMake(0,0);
+  const NSUInteger count = [_runs count];
+  CFRange first, last;
+
+  /* The runs hold the line's characters in order, one after the other. */
+  if (count == 0)
+  {
+    return CFRangeMake(0, 0);
+  }
+  first = [[_runs objectAtIndex: 0] stringRange];
+  last = [[_runs objectAtIndex: count - 1] stringRange];
+  return CFRangeMake(first.location,
+                     last.location + last.length - first.location);
+}
+
+- (CGFloat)width
+{
+  return CTLineGetTypographicBounds(self, NULL, NULL, NULL);
+}
+
+/* Where the caret before the character at index goes: the start of its
+   glyph, or the end of the line after the last character. */
+- (CGFloat)offsetForStringIndex: (CFIndex)index
+{
+  const NSUInteger count = [_runs count];
+  NSUInteger i;
+
+  for (i = 0; i < count; i++)
+  {
+    CTRun *run = [_runs objectAtIndex: i];
+    CFRange range = [run stringRange];
+
+    if (index < range.location)
+    {
+      return [run glyphCount] ? [run positions][0].x : 0;
+    }
+    if (index < range.location + range.length)
+    {
+      const CFIndex *indices = [run stringIndices];
+      CFIndex g, glyphs = [run glyphCount];
+
+      for (g = 0; g < glyphs; g++)
+      {
+        if (indices[g] >= index)
+        {
+          return [run positions][g].x;
+        }
+      }
+    }
+  }
+  return [self width];
+}
+
+/* The index of the character the caret at position goes before: the one
+   whose glyph holds position, or the next one past the glyph's middle. */
+- (CFIndex)stringIndexForPosition: (CGPoint)position
+{
+  const NSUInteger count = [_runs count];
+  CFRange all = [self stringRange];
+  NSUInteger i;
+
+  for (i = 0; i < count; i++)
+  {
+    CTRun *run = [_runs objectAtIndex: i];
+    const CGPoint *positions = [run positions];
+    const CGSize *advances = [run advances];
+    const CFIndex *indices = [run stringIndices];
+    CFIndex g, glyphs = [run glyphCount];
+
+    for (g = 0; g < glyphs; g++)
+    {
+      if (position.x < positions[g].x + advances[g].width / 2)
+      {
+        return indices[g];
+      }
+    }
+  }
+  return all.location + all.length;
 }
 @end
 
@@ -396,7 +472,11 @@ CFIndex CTLineGetStringIndexForPosition(
 	CTLineRef line,
 	CGPoint position)
 {
-  return 0;
+  if (line == nil)
+  {
+    return kCFNotFound;
+  }
+  return [line stringIndexForPosition: position];
 }
 
 CGFloat CTLineGetOffsetForStringIndex(
@@ -404,7 +484,14 @@ CGFloat CTLineGetOffsetForStringIndex(
 	CFIndex charIndex,
 	CGFloat* secondaryOffset)
 {
-  return 0;
+  /* Lines are set left to right, so the secondary offset is the same. */
+  CGFloat offset = line ? [line offsetForStringIndex: charIndex] : 0;
+
+  if (secondaryOffset)
+  {
+    *secondaryOffset = offset;
+  }
+  return offset;
 }
 
 CFTypeID CTLineGetTypeID()
