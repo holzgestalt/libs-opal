@@ -1,0 +1,5 @@
+module ImageIO [system] {
+  header "ImageIO.h"
+  export *
+  link "opal"
+}

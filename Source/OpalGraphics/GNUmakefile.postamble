@@ -2,5 +2,5 @@
 
 after-install::
 	$(MKINSTALLDIRS) "$(GNUSTEP_HEADERS)/ImageIO"
-	$(INSTALL_DATA) ../../Headers/ImageIO/*.h ../../Headers/CoreGraphics/CGImageSource.h \
+	$(INSTALL_DATA) ../../Headers/ImageIO/*.h ../../Headers/ImageIO/module.modulemap ../../Headers/CoreGraphics/CGImageSource.h \
 	  ../../Headers/CoreGraphics/CGImageDestination.h "$(GNUSTEP_HEADERS)/ImageIO/"

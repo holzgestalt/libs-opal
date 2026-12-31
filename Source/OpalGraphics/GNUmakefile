@@ -11,6 +11,7 @@ $(SUBPROJECT_NAME)_HEADER_FILES_DIR = ../../Headers/CoreGraphics
 $(SUBPROJECT_NAME)_INCLUDE_DIRS = -I../../Headers
 $(SUBPROJECT_NAME)_HEADER_FILES_INSTALL_DIR = CoreGraphics
 $(SUBPROJECT_NAME)_HEADER_FILES = \
+	module.modulemap \
 	CGAffineTransform.h \
 	CGBase.h \
 	CGBitmapContext.h \

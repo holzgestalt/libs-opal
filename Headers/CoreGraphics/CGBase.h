@@ -35,7 +35,13 @@
 // Import Foundation first in ObjC mode so CoreFoundation.h inline functions
 // can resolve NSObject method signatures (-hash, -isEqual:, etc.)
 #ifdef __OBJC__
+#if __has_feature(modules)
+// As a Clang module (Swift imports it so) only Foundation.h is in Foundation's
+// module: NSObject.h alone would become part of this module as well.
+#import <Foundation/Foundation.h>
+#else
 #import <Foundation/NSObject.h>
+#endif
 #endif
 
 #import <CoreFoundation/CoreFoundation.h>

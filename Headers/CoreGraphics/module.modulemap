@@ -1,0 +1,5 @@
+module CoreGraphics [system] {
+  header "CoreGraphics.h"
+  export *
+  link "opal"
+}
