@@ -58,4 +58,8 @@
 #include <CoreGraphics/CGEvent.h>
 #include <CoreGraphics/CGEventType.h>
 
+#ifdef __swift__
+#include <CoreGraphics/OPSwift.h>
+#endif
+
 #endif	/* OPAL_CoreGraphics_h */
