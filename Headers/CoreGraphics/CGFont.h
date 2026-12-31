@@ -55,12 +55,11 @@ enum {
    kCGGlyphMax = kCGFontIndexMax
 };
 
-enum {
+typedef CF_ENUM(int32_t, CGFontPostScriptFormat) {
   kCGFontPostScriptFormatType1 = 1,
   kCGFontPostScriptFormatType3 = 3,
   kCGFontPostScriptFormatType42 = 42
 };
-typedef int CGFontPostScriptFormat;
 
 const extern CFStringRef kCGFontVariationAxisName;
 const extern CFStringRef kCGFontVariationAxisMinValue;
@@ -68,6 +67,8 @@ const extern CFStringRef kCGFontVariationAxisMaxValue;
 const extern CFStringRef kCGFontVariationAxisDefaultValue;
 
 /* Functions */
+
+CF_IMPLICIT_BRIDGING_ENABLED
 
 bool CGFontCanCreatePostScriptSubset(
   CGFontRef font,
@@ -164,6 +165,8 @@ bool CGFontGetGlyphAdvancesForStyle(
   const CGGlyph[],
   size_t count,
   CGSize advances[]);
+
+CF_IMPLICIT_BRIDGING_DISABLED
 
 /* Extensions */
 

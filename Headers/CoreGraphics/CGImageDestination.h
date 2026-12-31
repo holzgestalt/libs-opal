@@ -51,6 +51,8 @@ typedef struct CGImageDestination* CGImageDestinationRef;
 
 /* Creating */
 
+CF_IMPLICIT_BRIDGING_ENABLED
+
 CGImageDestinationRef CGImageDestinationCreateWithData(
   CFMutableDataRef data,
   CFStringRef type,
@@ -101,6 +103,8 @@ void CGImageDestinationAddImageFromSource(
 bool CGImageDestinationFinalize(CGImageDestinationRef dest);
 
 CFTypeID CGImageDestinationGetTypeID();
+
+CF_IMPLICIT_BRIDGING_DISABLED
 
 #ifdef __cplusplus
 }

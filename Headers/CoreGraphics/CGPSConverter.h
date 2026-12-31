@@ -79,6 +79,8 @@ typedef struct CGPSConverter* CGPSConverterRef;
 
 /* Functions */
 
+CF_IMPLICIT_BRIDGING_ENABLED
+
 CGPSConverterRef CGPSConverterCreate(
   void *info,
   const CGPSConverterCallbacks *callbacks,
@@ -97,6 +99,8 @@ bool CGPSConverterAbort(CGPSConverterRef converter);
 bool CGPSConverterIsConverting(CGPSConverterRef converter);
 
 CFTypeID CGPSConverterGetTypeID();
+
+CF_IMPLICIT_BRIDGING_DISABLED
 
 #ifdef __cplusplus
 }

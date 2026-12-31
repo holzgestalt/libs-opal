@@ -45,8 +45,7 @@ extern "C" {
 
 /* Constants */
 
-enum
-{
+typedef CF_ENUM(uint32_t, CGImageAlphaInfo) {
   kCGImageAlphaNone = 0,
   kCGImageAlphaPremultipliedLast = 1,
   kCGImageAlphaPremultipliedFirst = 2,
@@ -57,8 +56,7 @@ enum
   kCGImageAlphaOnly = 7
 };
 
-enum
-{
+typedef CF_OPTIONS(uint32_t, CGBitmapInfo) {
   kCGBitmapAlphaInfoMask = 0x1F,
   kCGBitmapFloatComponents = (1 << 8),
   kCGBitmapByteOrderMask = 0x7000,
@@ -69,11 +67,7 @@ enum
   kCGBitmapByteOrder32Big = (4 << 12)
 };
 
-typedef uint32_t CGImageAlphaInfo;
-typedef uint32_t CGBitmapInfo;
-
-enum
-{
+typedef CF_ENUM(uint32_t, CGImagePropertyOrientation) {
   kCGImagePropertyOrientationUp = 1,
   kCGImagePropertyOrientationUpMirrored,
   kCGImagePropertyOrientationDown,
@@ -83,7 +77,6 @@ enum
   kCGImagePropertyOrientationRightMirrored,
   kCGImagePropertyOrientationLeft
 };
-typedef int CGImagePropertyOrientation;
 
 extern const CFStringRef kCGImagePropertyOrientation;
 
@@ -158,6 +151,8 @@ extern const CFStringRef kCGImagePropertyAPNGUnclampedDelayTime;
 #endif
 
 /* Drawing Images */
+
+CF_IMPLICIT_BRIDGING_ENABLED
 
 CGImageRef CGImageCreate(
   size_t width,
@@ -251,6 +246,8 @@ const CGFloat *CGImageGetDecode(CGImageRef image);
 bool CGImageGetShouldInterpolate(CGImageRef image);
 
 CGColorRenderingIntent CGImageGetRenderingIntent(CGImageRef image);
+
+CF_IMPLICIT_BRIDGING_DISABLED
 
 #ifdef __cplusplus
 }

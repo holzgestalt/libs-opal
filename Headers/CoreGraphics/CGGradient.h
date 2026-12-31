@@ -42,13 +42,14 @@ extern "C" {
 
 /* Constants */
 
-enum {
+typedef CF_OPTIONS(uint32_t, CGGradientDrawingOptions) {
   kCGGradientDrawsBeforeStartLocation = (1 << 0),
   kCGGradientDrawsAfterEndLocation = (1 << 1)
 };
-typedef int CGGradientDrawingOptions;
 
 /* Functions */
+
+CF_IMPLICIT_BRIDGING_ENABLED
 
 CGGradientRef CGGradientCreateWithColorComponents(
   CGColorSpaceRef cs,
@@ -68,6 +69,8 @@ CFTypeID CGGradientGetTypeID();
 CGGradientRef CGGradientRetain(CGGradientRef grad);
 
 void CGGradientRelease(CGGradientRef grad);
+
+CF_IMPLICIT_BRIDGING_DISABLED
 
 #ifdef __cplusplus
 }

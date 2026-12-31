@@ -56,7 +56,7 @@ extern "C" {
 
 /* Constants */
 
-enum {
+typedef CF_ENUM(int32_t, CGBlendMode) {
   kCGBlendModeNormal = 0,
   kCGBlendModeMultiply = 1,
   kCGBlendModeScreen = 2,
@@ -86,41 +86,36 @@ enum {
   kCGBlendModePlusDarker = 26,
   kCGBlendModePlusLighter = 27
 };
-typedef int CGBlendMode;
 
-enum {
+typedef CF_ENUM(int32_t, CGInterpolationQuality) {
   kCGInterpolationDefault = 0,
   kCGInterpolationNone = 1,
   kCGInterpolationLow = 2,
   kCGInterpolationMedium = 4,
   kCGInterpolationHigh = 3
 };
-typedef int CGInterpolationQuality;
 
-enum {
+typedef CF_ENUM(int32_t, CGLineCap) {
   kCGLineCapButt = 0,
   kCGLineCapRound = 1,
   kCGLineCapSquare = 2
 };
-typedef int CGLineCap;
 
-enum {
+typedef CF_ENUM(int32_t, CGLineJoin) {
   kCGLineJoinMiter = 0,
   kCGLineJoinRound = 1,
   kCGLineJoinBevel = 2
 };
-typedef int CGLineJoin;
 
-enum {
+typedef CF_ENUM(int32_t, CGPathDrawingMode) {
   kCGPathFill = 0,
   kCGPathEOFill = 1,
   kCGPathStroke = 2,
   kCGPathFillStroke = 3,
   kCGPathEOFillStroke = 4
 };
-typedef int CGPathDrawingMode;
 
-enum {
+typedef CF_ENUM(int32_t, CGTextDrawingMode) {
   kCGTextFill = 0,
   kCGTextStroke = 1,
   kCGTextFillStroke = 2,
@@ -130,13 +125,11 @@ enum {
   kCGTextFillStrokeClip = 6,
   kCGTextClip = 7
 };
-typedef int CGTextDrawingMode;
 
-enum {
+typedef CF_ENUM(int32_t, CGTextEncoding) {
   kCGEncodingFontSpecific = 0,
   kCGEncodingMacRoman = 1
 };
-typedef int CGTextEncoding;
 
 // NOTE: This `typedef enum` in opposition to defining enum constants and
 // their types as integers is here to maintain compatibility with the original
@@ -157,6 +150,8 @@ typedef enum {
 /* Functions */
 
 /* Managing Graphics Contexts */
+
+CF_IMPLICIT_BRIDGING_ENABLED
 
 CFTypeID CGContextGetTypeID();
 
@@ -643,6 +638,8 @@ void OPContextSetCairoDeviceOffset(CGContextRef ctx,
 OPGStateRef OPContextCopyGState(CGContextRef ctx);
 
 void OPContextSetGState(CGContextRef ctx, OPGStateRef gstate);
+
+CF_IMPLICIT_BRIDGING_DISABLED
 
 #ifdef __cplusplus
 }

@@ -226,7 +226,7 @@ CGContextRef CGBitmapContextCreate(
   size_t bitsPerComponent,
   size_t bytesPerRow,
   CGColorSpaceRef cs,
-  CGBitmapInfo info)
+  uint32_t info)
 {
   OPLOGCALL("ctx, %p, %d, %d, %d, %d, <colorspace>, <bitmapinfo>",
             data, width, height, bitsPerComponent, bytesPerRow)
@@ -260,7 +260,7 @@ CGContextRef CGBitmapContextCreateWithData(
   size_t bitsPerComponent,
   size_t bytesPerRow,
   CGColorSpaceRef cs,
-  CGBitmapInfo info,
+  uint32_t info,
   CGBitmapContextReleaseDataCallback callback,
   void *releaseInfo)
 {

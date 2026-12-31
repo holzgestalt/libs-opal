@@ -44,6 +44,8 @@ typedef struct CGPDFContentStream* CGPDFContentStreamRef;
 extern "C" {
 #endif
 
+CF_IMPLICIT_BRIDGING_ENABLED
+
 CGPDFContentStreamRef CGPDFContentStreamCreateWithPage(CGPDFPageRef page);
 
 CGPDFContentStreamRef CGPDFContentStreamCreateWithStream(
@@ -63,6 +65,8 @@ CFArrayRef CGPDFContentStreamGetStreams(CGPDFContentStreamRef stream);
 CGPDFContentStreamRef CGPDFContentStreamRetain(CGPDFContentStreamRef stream);
 
 void CGPDFContentStreamRelease(CGPDFContentStreamRef stream);
+
+CF_IMPLICIT_BRIDGING_DISABLED
 
 #ifdef __cplusplus
 }

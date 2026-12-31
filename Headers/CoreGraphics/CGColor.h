@@ -50,6 +50,8 @@ const extern CFStringRef kCGColorClear;
 
 /* Functions */
 
+CF_IMPLICIT_BRIDGING_ENABLED
+
 extern CGColorRef CGColorCreate(CGColorSpaceRef colorspace, const CGFloat components[]);
 CGColorRef CGColorCreateCopy(CGColorRef clr);
 
@@ -97,6 +99,8 @@ CFTypeID CGColorGetTypeID();
 void CGColorRelease(CGColorRef clr);
 
 CGColorRef CGColorRetain(CGColorRef clr);
+
+CF_IMPLICIT_BRIDGING_DISABLED
 
 #ifdef __cplusplus
 }

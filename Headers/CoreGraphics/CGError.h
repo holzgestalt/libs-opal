@@ -23,7 +23,7 @@
    Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA
    */
 
-enum {
+typedef CF_ENUM(int32_t, CGError) {
   kCGErrorSuccess = 0,
 
   kCGErrorFailure = 1000,
@@ -37,4 +37,3 @@ enum {
   kCGErrorInvalidOperation = 1010,
   kCGErrorNoneAvailable = 1011,
 };
-typedef int CGError;

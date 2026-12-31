@@ -41,6 +41,8 @@ typedef void (*CGBitmapContextReleaseDataCallback)(
 
 /* Functions */
 
+CF_IMPLICIT_BRIDGING_ENABLED
+
 CGContextRef CGBitmapContextCreate(
   void *data,
   size_t width,
@@ -48,7 +50,7 @@ CGContextRef CGBitmapContextCreate(
   size_t bitsPerComponent,
   size_t bytesPerRow,
   CGColorSpaceRef colorspace,
-  CGBitmapInfo info
+  uint32_t info /* a CGBitmapInfo, as Apple's: Swift passes its rawValue */
 );
 
 CGContextRef CGBitmapContextCreateWithData(
@@ -58,7 +60,7 @@ CGContextRef CGBitmapContextCreateWithData(
   size_t bitsPerComponent,
   size_t bytesPerRow,
   CGColorSpaceRef cs,
-  CGBitmapInfo info,
+  uint32_t info,
   CGBitmapContextReleaseDataCallback callback,
   void *releaseInfo
 );
@@ -82,6 +84,8 @@ size_t CGBitmapContextGetHeight(CGContextRef ctx);
 size_t CGBitmapContextGetWidth(CGContextRef ctx);
 
 CGImageRef CGBitmapContextCreateImage(CGContextRef ctx);
+
+CF_IMPLICIT_BRIDGING_DISABLED
 
 #ifdef __cplusplus
 }

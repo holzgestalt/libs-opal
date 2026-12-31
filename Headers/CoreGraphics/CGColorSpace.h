@@ -45,7 +45,7 @@ typedef struct CGColorSpace* CGColorSpaceRef;
 extern "C" {
 #endif
 
-enum {
+typedef CF_ENUM(int32_t, CGColorSpaceModel) {
   kCGColorSpaceModelUnknown = -1,
   kCGColorSpaceModelMonochrome = 0,
   kCGColorSpaceModelRGB = 1,
@@ -55,19 +55,17 @@ enum {
   kCGColorSpaceModelIndexed = 5,
   kCGColorSpaceModelPattern = 6
 };
-typedef int CGColorSpaceModel;
 
 
 /* Constants */
 
-enum {
+typedef CF_ENUM(int32_t, CGColorRenderingIntent) {
   kCGRenderingIntentDefault = 0,
   kCGRenderingIntentAbsoluteColorimetric = 1,
   kCGRenderingIntentRelativeColorimetric = 2,
   kCGRenderingIntentPerceptual = 3,
   kCGRenderingIntentSaturation = 4
 };
-typedef int CGColorRenderingIntent;
 
 extern const CFStringRef kCGColorSpaceGenericGray;
 extern const CFStringRef kCGColorSpaceGenericRGB;
@@ -78,6 +76,8 @@ extern const CFStringRef kCGColorSpaceSRGB;
 extern const CFStringRef kCGColorSpaceGenericGrayGamma2_2;
 
 /* Functions */
+
+CF_IMPLICIT_BRIDGING_ENABLED
 
 CFDataRef CGColorSpaceCopyICCProfile(CGColorSpaceRef cs);
 
@@ -146,6 +146,8 @@ CFTypeID CGColorSpaceGetTypeID();
 CGColorSpaceRef CGColorSpaceRetain(CGColorSpaceRef cs);
 
 void CGColorSpaceRelease(CGColorSpaceRef cs);
+
+CF_IMPLICIT_BRIDGING_DISABLED
 
 #ifdef __cplusplus
 }

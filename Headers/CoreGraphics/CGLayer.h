@@ -43,6 +43,8 @@ typedef struct CGLayer* CGLayerRef;
 extern "C" {
 #endif
 
+CF_IMPLICIT_BRIDGING_ENABLED
+
 CGLayerRef CGLayerCreateWithContext(
   CGContextRef referenceCtxt,
   CGSize size,
@@ -70,6 +72,8 @@ void CGContextDrawLayerAtPoint(
 );
 
 CFTypeID CGLayerGetTypeID();
+
+CF_IMPLICIT_BRIDGING_DISABLED
 
 #ifdef __cplusplus
 }

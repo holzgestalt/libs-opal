@@ -44,16 +44,17 @@ extern "C" {
 
 /* Constants */
 
-enum {
+typedef CF_ENUM(int32_t, CGPDFBox) {
   kCGPDFMediaBox = 0,
   kCGPDFCropBox = 1,
   kCGPDFBleedBox = 2,
   kCGPDFTrimBox = 3,
   kCGPDFArtBox = 4
 };
-typedef int CGPDFBox;
 
 /* Functions */
+
+CF_IMPLICIT_BRIDGING_ENABLED
 
 CGPDFDocumentRef CGPDFPageGetDocument(CGPDFPageRef page);
 
@@ -78,6 +79,8 @@ CFTypeID CGPDFPageGetTypeID(void);
 CGPDFPageRef CGPDFPageRetain(CGPDFPageRef page);
 
 void CGPDFPageRelease(CGPDFPageRef page);
+
+CF_IMPLICIT_BRIDGING_DISABLED
 
 #ifdef __cplusplus
 }

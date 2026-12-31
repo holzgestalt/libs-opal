@@ -45,6 +45,8 @@ extern "C" {
 
 /* Functions */
 
+CF_IMPLICIT_BRIDGING_ENABLED
+
 CGShadingRef CGShadingCreateAxial(
   CGColorSpaceRef colorspace,
   CGPoint start,
@@ -70,6 +72,8 @@ CFTypeID CGShadingGetTypeID();
 CGShadingRef CGShadingRetain(CGShadingRef shading);
 
 void CGShadingRelease(CGShadingRef shading);
+
+CF_IMPLICIT_BRIDGING_DISABLED
 
 #ifdef __cplusplus
 }

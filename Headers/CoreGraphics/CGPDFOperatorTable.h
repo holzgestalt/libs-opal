@@ -46,6 +46,8 @@ typedef void (*CGPDFOperatorCallback)(CGPDFScannerRef scanner, void *info);
 
 /* Functions */
 
+CF_IMPLICIT_BRIDGING_ENABLED
+
 CGPDFOperatorTableRef CGPDFOperatorTableCreate();
 
 void CGPDFOperatorTableSetCallback(
@@ -57,6 +59,8 @@ void CGPDFOperatorTableSetCallback(
 CGPDFOperatorTableRef CGPDFOperatorTableRetain(CGPDFOperatorTableRef table);
 
 void CGPDFOperatorTableRelease(CGPDFOperatorTableRef table);
+
+CF_IMPLICIT_BRIDGING_DISABLED
 
 #ifdef __cplusplus
 }

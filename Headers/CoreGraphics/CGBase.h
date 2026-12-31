@@ -61,6 +61,15 @@ typedef void * CFMutableAttributedStringRef;
 typedef const void * CFErrorRef;
 #endif
 
+#ifndef CF_IMPLICIT_BRIDGING_ENABLED
+#define CF_IMPLICIT_BRIDGING_ENABLED
+#define CF_IMPLICIT_BRIDGING_DISABLED
+#endif
+#ifndef CF_ENUM
+#define CF_ENUM(_type, _name) _type _name; enum
+#define CF_OPTIONS(_type, _name) _type _name; enum
+#endif
+
 // Note: GNUstep Foundation defines CGFloat
 #ifdef __OBJC__
 #import <Foundation/Foundation.h>

@@ -45,6 +45,8 @@ extern "C" {
 
 /* Functions */
 
+CF_IMPLICIT_BRIDGING_ENABLED
+
 bool CGPDFArrayGetArray(CGPDFArrayRef array, size_t index, CGPDFArrayRef *value);
 
 bool CGPDFArrayGetBoolean(CGPDFArrayRef array, size_t index, CGPDFBoolean *value);
@@ -66,6 +68,8 @@ bool CGPDFArrayGetObject(CGPDFArrayRef array, size_t index, CGPDFObjectRef *valu
 bool CGPDFArrayGetStream(CGPDFArrayRef array, size_t index, CGPDFStreamRef *value);
 
 bool CGPDFArrayGetString(CGPDFArrayRef array, size_t index, CGPDFStringRef *value);
+
+CF_IMPLICIT_BRIDGING_DISABLED
 
 #ifdef __cplusplus
 }

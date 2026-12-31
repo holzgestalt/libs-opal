@@ -46,6 +46,8 @@ extern "C" {
 
 /* Functions */
 
+CF_IMPLICIT_BRIDGING_ENABLED
+
 CGPDFDocumentRef CGPDFDocumentCreateWithProvider(CGDataProviderRef provider);
 
 CGPDFDocumentRef CGPDFDocumentCreateWithURL(CFURLRef url);
@@ -70,6 +72,8 @@ int CGPDFDocumentGetRotationAngle(CGPDFDocumentRef document, int page);
 
 CGPDFPageRef CGPDFDocumentGetPage(
   CGPDFDocumentRef document, int pageNumber);
+
+CF_IMPLICIT_BRIDGING_DISABLED
 
 #ifdef __cplusplus
 }

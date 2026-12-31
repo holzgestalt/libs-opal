@@ -149,6 +149,8 @@ typedef struct CGDataProviderCallbacks
 
 /* Functions */
 
+CF_IMPLICIT_BRIDGING_ENABLED
+
 CGDataProviderRef CGDataProviderCreateDirect(
    void *info,
    off_t size,
@@ -197,6 +199,8 @@ CGDataProviderRef CGDataProviderRetain(CGDataProviderRef provider);
 void CGDataProviderRelease(CGDataProviderRef provider);
 
 CFTypeID CGDataProviderGetTypeID();
+
+CF_IMPLICIT_BRIDGING_DISABLED
 
 #ifdef __cplusplus
 }

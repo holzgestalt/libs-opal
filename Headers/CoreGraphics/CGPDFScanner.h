@@ -46,6 +46,8 @@ extern "C" {
 
 /* Functions */
 
+CF_IMPLICIT_BRIDGING_ENABLED
+
 CGPDFScannerRef CGPDFScannerCreate(
   CGPDFContentStreamRef cs,
   CGPDFOperatorTableRef table,
@@ -77,6 +79,8 @@ bool CGPDFScannerPopString(CGPDFScannerRef scanner, CGPDFStringRef *value);
 CGPDFScannerRef CGPDFScannerRetain(CGPDFScannerRef scanner);
 
 void CGPDFScannerRelease(CGPDFScannerRef scanner);
+
+CF_IMPLICIT_BRIDGING_DISABLED
 
 #ifdef __cplusplus
 }

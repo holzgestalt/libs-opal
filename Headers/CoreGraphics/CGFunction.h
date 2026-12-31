@@ -58,6 +58,8 @@ typedef struct CGFunctionCallbacks {
 
 /* Functions */
 
+CF_IMPLICIT_BRIDGING_ENABLED
+
 CGFunctionRef CGFunctionCreate(
   void *info,
   size_t domainDimension,
@@ -70,6 +72,8 @@ CGFunctionRef CGFunctionCreate(
 CGFunctionRef CGFunctionRetain(CGFunctionRef function);
 
 void CGFunctionRelease(CGFunctionRef function);
+
+CF_IMPLICIT_BRIDGING_DISABLED
 
 #ifdef __cplusplus
 }

@@ -40,6 +40,8 @@ extern const CFStringRef kOPPostScriptContextLanguageLevel;
 
 /* Functions */
 
+CF_IMPLICIT_BRIDGING_ENABLED
+
 void OPPostScriptContextBeginPage(CGContextRef ctx, CFDictionaryRef pageInfo);
 
 void OPPostScriptContextClose(CGContextRef ctx);
@@ -57,6 +59,8 @@ CGContextRef OPPostScriptContextCreateWithURL(
 );
 
 void OPPostScriptContextEndPage(CGContextRef ctx);
+
+CF_IMPLICIT_BRIDGING_DISABLED
 
 #ifdef __cplusplus
 }

@@ -43,6 +43,8 @@ extern const CFStringRef kOPSVGContextSVGVersion;
 
 /* Functions */
 
+CF_IMPLICIT_BRIDGING_ENABLED
+
 void OPSVGContextBeginPage(CGContextRef ctx, CFDictionaryRef pageInfo);
 
 void OPSVGContextClose(CGContextRef ctx);
@@ -60,6 +62,8 @@ CGContextRef OPSVGContextCreateWithURL(
 );
 
 void OPSVGContextEndPage(CGContextRef ctx);
+
+CF_IMPLICIT_BRIDGING_DISABLED
 
 #ifdef __cplusplus
 }

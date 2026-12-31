@@ -45,13 +45,11 @@ extern "C" {
 
 /* Constants */
 
-enum
-{
+typedef CF_ENUM(int32_t, CGPatternTiling) {
   kCGPatternTilingNoDistortion = 0,
   kCGPatternTilingConstantSpacingMinimalDistortion = 1,
   kCGPatternTilingConstantSpacing = 2
 };
-typedef int CGPatternTiling;
 
 /* Callbacks */
 
@@ -66,6 +64,8 @@ typedef struct CGPatternCallbacks {
 } CGPatternCallbacks;
 
 /* Functions */
+
+CF_IMPLICIT_BRIDGING_ENABLED
 
 CGPatternRef CGPatternCreate(
   void *info,
@@ -83,6 +83,8 @@ CFTypeID CGPatternGetTypeID();
 void CGPatternRelease(CGPatternRef pattern);
 
 CGPatternRef CGPatternRetain(CGPatternRef pattern);
+
+CF_IMPLICIT_BRIDGING_DISABLED
 
 #ifdef __cplusplus
 }

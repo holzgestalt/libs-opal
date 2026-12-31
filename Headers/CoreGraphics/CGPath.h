@@ -34,14 +34,13 @@ extern "C" {
 
 /* Constants */
 
-enum {
+typedef CF_ENUM(int32_t, CGPathElementType) {
   kCGPathElementMoveToPoint = 0,
   kCGPathElementAddLineToPoint = 1,
   kCGPathElementAddQuadCurveToPoint = 2,
   kCGPathElementAddCurveToPoint = 3,
   kCGPathElementCloseSubpath = 4
 };
-typedef int CGPathElementType;
 
 /* Data Types */
 
@@ -64,6 +63,8 @@ typedef struct CGPathElement {
 typedef void (*CGPathApplierFunction)(void *info, const CGPathElement *element);
 
 /* Functions */
+
+CF_IMPLICIT_BRIDGING_ENABLED
 
 CGPathRef CGPathCreateCopy(CGPathRef path);
 
@@ -202,6 +203,8 @@ CGPathRef CGPathCreateWithRect(CGRect rect,
 CGPathRef CGPathCreateWithRoundedRect(CGRect rect,
   CGFloat cornerWidth, CGFloat cornerHeight,
   const CGAffineTransform *transform);
+
+CF_IMPLICIT_BRIDGING_DISABLED
 
 #ifdef __cplusplus
 }

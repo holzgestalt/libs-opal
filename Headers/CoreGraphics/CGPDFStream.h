@@ -42,18 +42,21 @@ extern "C" {
 
 /* Constants */
 
-enum {
+typedef CF_ENUM(int32_t, CGPDFDataFormat) {
   CGPDFDataFormatRaw = 0,
   CGPDFDataFormatJPEGEncoded = 1,
   CGPDFDataFormatJPEG2000 = 2
 };
-typedef int CGPDFDataFormat;
 
 /* Functions */
+
+CF_IMPLICIT_BRIDGING_ENABLED
 
 CGPDFDictionaryRef CGPDFStreamGetDictionary(CGPDFStreamRef stream);
 
 CFDataRef CGPDFStreamCopyData(CGPDFStreamRef stream, CGPDFDataFormat *format);
+
+CF_IMPLICIT_BRIDGING_DISABLED
 
 #ifdef __cplusplus
 }

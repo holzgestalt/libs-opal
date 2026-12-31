@@ -32,8 +32,12 @@
 extern "C" {
 #endif
 
+CF_IMPLICIT_BRIDGING_ENABLED
+
 extern int64_t CGEventGetIntegerValueField(CGEventRef event, CGEventField field);
 extern CGEventSourceRef CGEventCreateSourceFromEvent(CGEventRef event);
+
+CF_IMPLICIT_BRIDGING_DISABLED
 
 #ifdef __cplusplus
 }

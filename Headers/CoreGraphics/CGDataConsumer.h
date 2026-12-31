@@ -58,6 +58,8 @@ typedef struct CGDataConsumerCallbacks
 
 /* Functions */
 
+CF_IMPLICIT_BRIDGING_ENABLED
+
 CGDataConsumerRef CGDataConsumerCreate(
   void *info,
   const CGDataConsumerCallbacks *callbacks
@@ -72,6 +74,8 @@ CFTypeID CGDataConsumerGetTypeID();
 void CGDataConsumerRelease(CGDataConsumerRef consumer);
 
 CGDataConsumerRef CGDataConsumerRetain(CGDataConsumerRef consumer);
+
+CF_IMPLICIT_BRIDGING_DISABLED
 
 #ifdef __cplusplus
 }

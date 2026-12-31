@@ -52,6 +52,8 @@ typedef void (*CGPDFDictionaryApplierFunction)(
 
 /* Functions */
 
+CF_IMPLICIT_BRIDGING_ENABLED
+
 void CGPDFDictionaryApplyFunction(CGPDFDictionaryRef dict, CGPDFDictionaryApplierFunction function, void *info);
 
 size_t CGPDFDictionaryGetCount(CGPDFDictionaryRef dict);
@@ -73,6 +75,8 @@ bool CGPDFDictionaryGetObject(CGPDFDictionaryRef dict, const char *key, CGPDFObj
 bool CGPDFDictionaryGetStream(CGPDFDictionaryRef dict, const char *key, CGPDFStreamRef *value);
 
 bool CGPDFDictionaryGetString(CGPDFDictionaryRef dict, const char *key, CGPDFStringRef *value);
+
+CF_IMPLICIT_BRIDGING_DISABLED
 
 #ifdef __cplusplus
 }

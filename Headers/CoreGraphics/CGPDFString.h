@@ -41,6 +41,8 @@ extern "C" {
 
 /* Functions */
 
+CF_IMPLICIT_BRIDGING_ENABLED
+
 size_t CGPDFStringGetLength(CGPDFStringRef string);
 
 const unsigned char *CGPDFStringGetBytePtr(CGPDFStringRef string);
@@ -48,6 +50,8 @@ const unsigned char *CGPDFStringGetBytePtr(CGPDFStringRef string);
 CFStringRef CGPDFStringCopyTextString(CGPDFStringRef string);
 
 CFDateRef CGPDFStringCopyDate(CGPDFStringRef string);
+
+CF_IMPLICIT_BRIDGING_DISABLED
 
 #ifdef __cplusplus
 }

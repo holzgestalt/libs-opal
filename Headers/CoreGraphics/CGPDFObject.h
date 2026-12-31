@@ -47,7 +47,7 @@ extern "C" {
 
 /* Constants */
 
-enum {
+typedef CF_ENUM(int32_t, CGPDFObjectType) {
   kCGPDFObjectTypeNull = 1,
   kCGPDFObjectTypeBoolean = 2,
   kCGPDFObjectTypeInteger = 3,
@@ -58,13 +58,16 @@ enum {
   kCGPDFObjectTypeDictionary = 8,
   kCGPDFObjectTypeStream = 9
 };
-typedef int CGPDFObjectType;
 
 /* Functions */
+
+CF_IMPLICIT_BRIDGING_ENABLED
 
 CGPDFObjectType CGPDFObjectGetType(CGPDFObjectRef object);
 
 bool CGPDFObjectGetValue(CGPDFObjectRef object, CGPDFObjectType type, void *value);
+
+CF_IMPLICIT_BRIDGING_DISABLED
 
 #ifdef __cplusplus
 }

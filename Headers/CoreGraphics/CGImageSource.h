@@ -32,7 +32,7 @@ extern "C" {
 
 /* Constants */
 
-enum {
+typedef CF_ENUM(int32_t, CGImageSourceStatus) {
   kCGImageStatusUnexpectedEOF = -5,
   kCGImageStatusInvalidData = -4,
   kCGImageStatusUnknownType = -3,
@@ -40,7 +40,6 @@ enum {
   kCGImageStatusIncomplete = -1,
   kCGImageStatusComplete = 0
 };
-typedef int CGImageSourceStatus;
 
 const extern CFStringRef kCGImageSourceTypeIdentifierHint;
 const extern CFStringRef kCGImageSourceShouldAllowFloat;
@@ -69,6 +68,8 @@ typedef struct CGImageSource* CGImageSourceRef;
 /* Functions */
 
 /* Creating */
+
+CF_IMPLICIT_BRIDGING_ENABLED
 
 CGImageSourceRef CGImageSourceCreateIncremental(CFDictionaryRef opts);
 
@@ -147,6 +148,8 @@ CFTypeID CGImageSourceGetTypeID();
 /* Private APIs */
 
 CFStringRef CGImageSourceGetTypeWithData(CFDataRef, CFStringRef, bool*);
+
+CF_IMPLICIT_BRIDGING_DISABLED
 
 #ifdef __cplusplus
 }

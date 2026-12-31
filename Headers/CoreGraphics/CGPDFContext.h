@@ -63,6 +63,8 @@ extern const CFStringRef kCGPDFXDestinationOutputProfile;
 
 /* Functions */
 
+CF_IMPLICIT_BRIDGING_ENABLED
+
 void CGPDFContextAddDestinationAtPoint(
   CGContextRef ctx,
   CFStringRef name,
@@ -94,6 +96,8 @@ void CGPDFContextSetDestinationForRect(
 );
 
 void CGPDFContextSetURLForRect(CGContextRef ctx, CFURLRef url, CGRect rect);
+
+CF_IMPLICIT_BRIDGING_DISABLED
 
 #ifdef __cplusplus
 }
