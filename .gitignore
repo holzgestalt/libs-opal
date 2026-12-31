@@ -3,3 +3,4 @@ Source/opal
 
 *.swp
 *.orig
+.DS_Store
